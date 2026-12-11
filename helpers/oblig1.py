@@ -18,8 +18,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.decomposition import TruncatedSVD
 
-from nltk.tokenize import sent_tokenize, _treebank_word_tokenizer
-
 def discrete_color_map(n):
     # define the colormap
     cmap = plt.cm.jet
@@ -34,19 +32,21 @@ def plot_class(x, y, labels, label, cmap):
     x, y, labels = zip(*((x[i], y[i], labels[i]) for i in range(x.shape[0])
                          if labels[i] == label))
 
-    plt.scatter(x, y, data=labels, cmap=cmap, label=label, alpha=0.5)
+    plt.scatter(x, y, label=label, alpha=0.5)
 
 def plot_class_3D(x, y, z, labels, label, cmap, ax):
     x, y, z, labels = zip(*((x[i], y[i], z[i], labels[i]) for i in range(x.shape[0])
                          if labels[i] == label))
 
-    ax.scatter(x, y, z, cmap=cmap, label=label, alpha=0.5)
+    ax.scatter(x, y, z, label=label, alpha=0.5)
 
 def save_plot(prefix):
     n = 0
 
     for filename in Path(".").glob("{}-*.png".format(prefix)):
-        n = max((n, 1 + int(filename.stem.split("-")[-1])))
+        suffix = filename.stem.split("-")[-1]
+        if suffix.isdigit():
+            n = max((n, 1 + int(suffix)))
 
     out_file = '{}-{}.png'.format(prefix, n)
 
@@ -56,10 +56,10 @@ def save_plot(prefix):
 
 
 def scatter_plot(x, labels):
-    svd = TruncatedSVD(2).fit_transform(x)
+    svd = TruncatedSVD(2, random_state=0).fit_transform(x)
     x, y = svd[:,0], svd[:,1]
 
-    colors = {i: label for i,label in enumerate(set(labels))}
+    colors = {i: label for i,label in enumerate(sorted(set(labels)))}
 
     cmap = discrete_color_map(len(colors))
 
@@ -76,10 +76,10 @@ def scatter_plot(x, labels):
         save_plot("scatter")
 
 def scatter_plot_3D(x, labels):
-    svd = TruncatedSVD(3).fit_transform(x)
+    svd = TruncatedSVD(3, random_state=0).fit_transform(x)
     x, y, z = svd[:,0], svd[:,1], svd[:,2]
 
-    colors = {i: label for i,label in enumerate(set(labels))}
+    colors = {i: label for i,label in enumerate(sorted(set(labels)))}
 
     cmap = discrete_color_map(len(colors))
 
