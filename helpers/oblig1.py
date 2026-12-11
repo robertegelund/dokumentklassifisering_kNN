@@ -18,8 +18,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.decomposition import TruncatedSVD
 
-from nltk.tokenize import sent_tokenize, _treebank_word_tokenizer
-
 def discrete_color_map(n):
     # define the colormap
     cmap = plt.cm.jet
@@ -34,13 +32,13 @@ def plot_class(x, y, labels, label, cmap):
     x, y, labels = zip(*((x[i], y[i], labels[i]) for i in range(x.shape[0])
                          if labels[i] == label))
 
-    plt.scatter(x, y, data=labels, cmap=cmap, label=label, alpha=0.5)
+    plt.scatter(x, y, label=label, alpha=0.5)
 
 def plot_class_3D(x, y, z, labels, label, cmap, ax):
     x, y, z, labels = zip(*((x[i], y[i], z[i], labels[i]) for i in range(x.shape[0])
                          if labels[i] == label))
 
-    ax.scatter(x, y, z, cmap=cmap, label=label, alpha=0.5)
+    ax.scatter(x, y, z, label=label, alpha=0.5)
 
 def save_plot(prefix):
     n = 0
